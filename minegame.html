@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nông Trại Đua Top</title>
+    <style>
+        body { margin: 0; font-family: 'Arial', sans-serif; background: #e0f7fa; text-align: center; touch-action: manipulation; }
+        #header { background: #2e7d32; color: white; padding: 10px; font-size: 20px; font-weight: bold; }
+        #farm { display: grid; grid-template-columns: repeat(3, 100px); gap: 10px; justify-content: center; margin-top: 20px; }
+        .plot { width: 100px; height: 100px; background: #8d6e63; border: 3px solid #5d4037; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; position: relative; }
+        .plot.ready { background: #aed581; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        #status { margin: 20px; font-size: 18px; color: #1b5e20; }
+        button { padding: 15px 30px; font-size: 18px; background: #ff9800; color: white; border: none; border-radius: 25px; cursor: pointer; box-shadow: 0 4px #e65100; }
+        button:active { box-shadow: 0 2px #e65100; transform: translateY(2px); }
+    </style>
+</head>
+<body>
 
+<div id="header">🚜 NÔNG TRẠI ĐUA TOP 🏆</div>
+<div id="status">Tiền của bạn: <span id="money">0</span>$</div>
+
+<div id="farm">
+    <div class="plot" onclick="clickPlot(0)" id="p0"></div>
+    <div class="plot" onclick="clickPlot(1)" id="p1"></div>
+    <div class="plot" onclick="clickPlot(2)" id="p2"></div>
+    <div class="plot" onclick="clickPlot(3)" id="p3"></div>
+    <div class="plot" onclick="clickPlot(4)" id="p4"></div>
+    <div class="plot" onclick="clickPlot(5)" id="p5"></div>
+</div>
+
+<div style="margin-top: 30px;">
+    <button onclick="saveScore()">GỬI ĐIỂM ĐUA TOP 🚀</button>
+</div>
+
+<script>
+    let money = 0;
+    let farmState = [0, 0, 0, 0, 0, 0]; // 0: Đất trống, 1: Đang lớn, 2: Thu hoạch
+
+    function updateUI() {
+        document.getElementById('money').innerText = money;
+        farmState.forEach((state, i) => {
+            const el = document.getElementById('p' + i);
+            if (state === 0) { el.innerText = "🕳️"; el.className = "plot"; }
+            else if (state === 1) { el.innerText = "🌱"; el.className = "plot"; }
+            else if (state === 2) { el.innerText = "🌽"; el.className = "plot ready"; }
+        });
+    }
+
+    function clickPlot(i) {
+        if (farmState[i] === 0) {
+            farmState[i] = 1;
+            setTimeout(() => { farmState[i] = 2; updateUI(); }, 3000); // 3 giây để lớn
+        } else if (farmState[i] === 2) {
+            money += 10;
+            farmState[i] = 0;
+        }
+        updateUI();
+    }
+
+    function saveScore() {
+        alert("Điểm của bạn " + money + "$ đã được ghi nhận! (Bạn hãy kết nối Firebase để hiện BXH thật nhé)");
+    }
+
+    updateUI();
+</script>
+</body>
+</html>
